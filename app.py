@@ -87,9 +87,153 @@ def ask_ai(system, contents, feedback=False):
     return answer
 
 
-st.title("AI 情境對話練習器")
-st.write("選擇情境，練習開口、接話與表達，再取得溝通建議。")
-st.caption("雲端試用版：文字會送至 Google Gemini 處理，請使用虛構資料。")
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+
+.stApp {
+    background: #f7f6f1;
+    color: #263d35;
+    font-family: 'Noto Sans TC', sans-serif;
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+.block-container {
+    max-width: 880px;
+    padding-top: 3rem;
+    padding-bottom: 7rem;
+}
+
+.dialogue-hero {
+    padding: 30px 32px;
+    margin-bottom: 24px;
+    border-radius: 24px;
+    background: linear-gradient(125deg, #193e33, #346653);
+    box-shadow: 0 12px 32px rgba(25, 62, 51, 0.12);
+}
+
+.dialogue-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    border: 1px solid #779a88;
+    border-radius: 20px;
+    color: #e4efdf;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.dialogue-hero h1 {
+    color: #fffdf4 !important;
+    font-size: clamp(26px, 5vw, 38px);
+    line-height: 1.5;
+    padding: 16px 0 8px;
+    margin: 0;
+    font-weight: 700;
+}
+
+.dialogue-hero p {
+    color: #d7e6dc;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.dialogue-steps {
+    color: #728578;
+    font-size: 13px;
+    margin: 0 0 24px;
+    letter-spacing: 1px;
+}
+
+[data-testid="stChatMessage"] {
+    background: #ffffff;
+    border: 1px solid #e3e7df;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 12px rgba(35, 61, 48, 0.035);
+}
+
+[data-testid="stChatMessage"]:has(
+    [data-testid="stChatMessageAvatarUser"]
+) {
+    background: #eaf1e8;
+    border-color: #d4e1d0;
+}
+
+[data-testid="stChatMessage"] p {
+    color: #2b4036;
+    line-height: 1.9;
+}
+
+[data-testid="stAlert"] {
+    background: #edf2e9;
+    border: 1px solid #dce5d5;
+    border-radius: 16px;
+    color: #355640;
+}
+
+.stButton > button {
+    background: #ffffff;
+    color: #28523e;
+    border: 1px solid #cbd9cc;
+    border-radius: 14px;
+    min-height: 48px;
+    font-weight: 600;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.stButton > button:hover {
+    background: #e5eee2;
+    color: #193e33;
+    border-color: #62856b;
+}
+
+.stButton > button:disabled {
+    color: #8c998c;
+    background: #eff1eb;
+}
+
+[data-testid="stChatInput"] {
+    border-radius: 18px;
+    border: 1px solid #aabdac;
+    background: #ffffff;
+}
+
+[data-testid="stBottom"] > div {
+    background: #f7f6f1;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {
+    background: #ffffff;
+    color: #263d35;
+    border-color: #ced9cb;
+    border-radius: 14px;
+}
+
+[data-testid="stCaptionContainer"] p {
+    color: #788579;
+}
+
+h2, h3 {
+    color: #28523e !important;
+}
+</style>
+
+<div class="dialogue-hero">
+    <span class="dialogue-tag">溝通練習室</span>
+    <h1>讓每一次開口，更有把握。</h1>
+    <p>AI 情境對話練習器<br>
+    在這裡試著表達、練習接話，找到適合自己的說法。</p>
+</div>
+
+<div class="dialogue-steps">
+    01 選擇情境　／　02 開始對話　／　03 查看回饋
+</div>
+""", unsafe_allow_html=True)
 
 scene = st.selectbox(
     "練習情境（切換會清除本輪對話）",
