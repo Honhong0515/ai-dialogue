@@ -40,6 +40,7 @@ SCENES = {
 }
 
 BASE_DIR = Path(__file__).resolve().parent
+st.caption(f"目前 Streamlit 版本：{st.__version__}")
 
 # Initialize navigation and conversation state.
 if "active_scene" not in st.session_state:
