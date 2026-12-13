@@ -331,11 +331,27 @@ if "messages" not in st.session_state:
 
 st.info("練習目標：" + setting["goal"])
 
-with st.chat_message("assistant"):
+# Choose an avatar for each scenario.
+role_avatars = {
+    "向老師請假": "👩‍🏫",
+    "面試自我介紹": "👨‍💼",
+    "協調小組分工": "🧑‍💻",
+}
+
+assistant_avatar = role_avatars[scene]
+user_avatar = "🧑‍🎓"
+
+with st.chat_message("assistant", avatar=assistant_avatar):
     st.write(setting["opening"])
 
 for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
+    avatar = (
+        user_avatar
+        if message["role"] == "user"
+        else assistant_avatar
+    )
+
+    with st.chat_message(message["role"], avatar=avatar):
         st.write(message["content"])
 
 turns = sum(
