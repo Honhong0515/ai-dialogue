@@ -317,11 +317,6 @@ st.markdown(
 """,
     unsafe_allow_html=True,
 )
-
-st.caption(
-    "雲端試用版：文字會送至 Google Gemini 處理，請使用虛構資料。"
-)
-
 scene = st.selectbox(
     "練習情境（切換會清除本輪對話）",
     list(SCENES),
